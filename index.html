@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GX Technology | Aurora Luxury</title>
+<title>GX TECHNOLOGY</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -14,6 +14,15 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --mint: #36e6b0;
+    --teal: #087f83;
+    --blue: #3478db;
+    --purple: #8056dc;
+    --pink: #e77ab8;
 }
 
 body {
@@ -21,351 +30,262 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 16px;
-    color: #e9eaff;
+    padding: 25px 16px;
     overflow-x: hidden;
-
+    color: #174e58;
     background:
-        radial-gradient(ellipse at 10% 15%, #075e65 0%, transparent 40%),
-        radial-gradient(ellipse at 90% 10%, #56217c 0%, transparent 38%),
-        radial-gradient(ellipse at 80% 90%, #173c83 0%, transparent 42%),
-        linear-gradient(135deg, #102c48, #18375c 50%, #302052);
+        radial-gradient(circle at 15% 15%, #a4f5dc 0, transparent 32%),
+        radial-gradient(circle at 85% 20%, #b8caff 0, transparent 35%),
+        radial-gradient(circle at 70% 90%, #f2c2e4 0, transparent 35%),
+        linear-gradient(135deg, #d5fff0, #cce5ff 55%, #e9d8ff);
 }
 
-/* Aurora background */
-body::before {
-    content: "";
+.ambient {
     position: fixed;
-    width: 350px;
-    height: 350px;
-    top: -180px;
-    left: 10%;
-    background: #13d7b0;
+    width: 230px;
+    height: 230px;
     border-radius: 50%;
-    filter: blur(110px);
-    opacity: .22;
+    filter: blur(55px);
+    opacity: .55;
     pointer-events: none;
+    animation: float 8s ease-in-out infinite alternate;
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    width: 350px;
-    height: 350px;
-    bottom: -180px;
-    right: 5%;
-    background: #b34cff;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: .25;
-    pointer-events: none;
+.ambient.one {
+    background: #40dcb4;
+    top: 8%;
+    left: -90px;
 }
 
-/* Main container */
-.neon-wrapper {
+.ambient.two {
+    background: #9b7bfa;
+    bottom: 5%;
+    right: -90px;
+    animation-delay: -3s;
+}
+
+@keyframes float {
+    to { transform: translate(45px, 35px) scale(1.15); }
+}
+
+.main {
     position: relative;
     width: 100%;
-    max-width: 410px;
-    z-index: 2;
+    max-width: 430px;
+    padding: 3px;
+    border-radius: 42px 42px 65px 42px;
+    background: linear-gradient(135deg, #38e7b6, #448ce9, #a36ce8, #ee91c5);
+    box-shadow: 0 25px 65px rgba(55, 105, 151, .22);
+    animation: appear .8s cubic-bezier(.2,.8,.2,1) both;
 }
 
-/* Main structure */
-.card {
-    position: relative;
-    width: 100%;
-    padding: 0 25px 30px;
-    overflow: visible;
-
-    background: linear-gradient(
-        145deg,
-        rgba(28, 65, 91, .96),
-        rgba(39, 40, 92, .96),
-        rgba(72, 37, 101, .95)
-    );
-
-    border: 1px solid rgba(119, 232, 225, .25);
-    border-radius: 30px 70px 30px 70px;
-
-    box-shadow:
-        0 25px 70px rgba(8, 15, 48, .35),
-        inset 0 1px 0 rgba(130, 245, 235, .15);
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Header section */
-.header {
+.panel {
     position: relative;
-    margin: 0 -25px 30px;
-    padding: 35px 25px 30px;
-    text-align: center;
-
-    background: linear-gradient(
-        115deg,
-        #087d79,
-        #2464a3,
-        #7545a8
-    );
-
-    border-radius: 29px 69px 25px 25px;
     overflow: hidden;
+    padding: 36px 25px 30px;
+    border-radius: 40px 40px 63px 40px;
+    background: linear-gradient(145deg, #e9fff8, #e4efff 55%, #f8eaff);
+    text-align: center;
 }
 
-.header::after {
+.panel::before {
     content: "";
     position: absolute;
-    width: 180px;
-    height: 180px;
-    right: -70px;
+    width: 190px;
+    height: 190px;
     top: -110px;
+    right: -65px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.2);
-    box-shadow:
-        0 0 0 18px rgba(255,255,255,.04),
-        0 0 0 38px rgba(255,255,255,.03);
+    background: linear-gradient(135deg, #68eac5, #8f8cf7);
+    opacity: .25;
 }
 
 .brand {
     position: relative;
-    z-index: 1;
-    font-size: 34px;
+    font-size: clamp(25px, 7vw, 32px);
     font-weight: 900;
     letter-spacing: 1.5px;
-
-    background: linear-gradient(
-        100deg,
-        #9affdf,
-        #e2ceff,
-        #ffb5d8
-    );
-
+    background: linear-gradient(90deg, #087f83, #3478db, #925bd6);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-
-    text-transform: uppercase;
 }
 
 .subtitle {
     position: relative;
-    z-index: 1;
     margin-top: 9px;
-    color: #b5f5ed;
-    font-size: 10px;
+    color: #628b9b;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
 }
 
-/* Decorative indicator */
-.indicator {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 7px;
-    margin: 27px 0;
-}
-
-.indicator span {
+.decor {
+    width: 65px;
     height: 5px;
-    border-radius: 10px;
-    background: #29d7bd;
+    margin: 24px auto 30px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #36e6b0, #3478db, #a36ce8);
 }
 
-.indicator span:nth-child(1) { width: 20px; opacity: .4; }
-.indicator span:nth-child(2) { width: 40px; background: #a77aff; }
-.indicator span:nth-child(3) { width: 20px; opacity: .4; }
-
-/* Selection heading */
-.section-heading {
-    margin-bottom: 14px;
-    color: #b9d8f4;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-align: left;
-}
-
-/* Dropdown */
 .custom-select {
     position: relative;
     width: 100%;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     text-align: left;
+    z-index: 5;
 }
 
 .select-trigger {
     width: 100%;
-    min-height: 68px;
-    padding: 16px 18px;
-
+    min-height: 64px;
+    padding: 17px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    border: 1px solid rgba(91, 225, 213, .45);
-    border-radius: 20px 20px 20px 7px;
-
-    background: linear-gradient(
-        110deg,
-        #164e67,
-        #344c83,
-        #59417f
-    );
-
-    color: #e4fffc;
+    gap: 12px;
+    border: 1px solid rgba(52, 120, 219, .18);
+    border-radius: 22px;
+    background: linear-gradient(110deg, #d5fff0, #dceaff, #f0e2ff);
+    color: #276a80;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-
-    box-shadow:
-        0 8px 20px rgba(9, 22, 65, .18),
-        inset 0 1px 0 rgba(255,255,255,.08);
-
-    transition: .3s;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    box-shadow: 0 8px 22px rgba(75, 135, 173, .10);
 }
 
-.select-trigger:hover {
-    transform: translateY(-2px);
-    border-color: #5ce8d1;
+.select-trigger:active {
+    transform: scale(.97);
+    box-shadow: 0 3px 12px rgba(64, 133, 180, .15);
 }
 
 .arrow {
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 12px;
-    background: linear-gradient(135deg, #12cdb1, #5288ef);
-    color: #17375a;
-    font-size: 19px;
-    font-weight: 900;
+    display: inline-block;
+    color: #4388b7;
+    transition: transform .3s ease;
 }
 
-/* Dropdown list */
+.custom-select.open .arrow {
+    transform: rotate(180deg);
+}
+
 .options-list {
     position: absolute;
     top: calc(100% + 10px);
     left: 0;
     width: 100%;
-
-    padding: 9px;
-    max-height: 280px;
+    max-height: 0;
     overflow-y: auto;
-
-    background: linear-gradient(145deg, #245071, #3c376f);
-    border: 1px solid rgba(116, 227, 219, .4);
-    border-radius: 18px 18px 25px 8px;
-
-    display: none;
-    z-index: 999;
-
-    box-shadow: 0 18px 40px rgba(7, 19, 50, .4);
-    animation: openMenu .25s ease;
-
-    scrollbar-width: thin;
-    scrollbar-color: #42d5c2 #29436c;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(.98);
+    transform-origin: top;
+    border-radius: 20px;
+    background: #e9f8ff;
+    border: 1px solid rgba(60, 139, 190, .2);
+    box-shadow: 0 18px 35px rgba(55, 104, 155, .18);
+    transition: opacity .28s ease, transform .28s ease, max-height .35s ease, visibility .28s;
 }
 
-@keyframes openMenu {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.options-list.show {
+    max-height: 260px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
 }
 
 .option-item {
-    padding: 16px;
-    margin: 4px 0;
-
-    border-radius: 12px;
-    border-bottom: 1px solid rgba(255,255,255,.07);
-
-    color: #d7f5f1;
+    position: relative;
+    padding: 16px 19px;
+    color: #356b82;
     font-size: 14px;
     font-weight: 600;
+    border-bottom: 1px solid rgba(65, 139, 175, .10);
     cursor: pointer;
-    transition: .25s;
+    transition: background .2s ease, color .2s ease, padding .2s ease;
 }
 
-.option-item:hover {
-    background: linear-gradient(100deg, #12a995, #527be2, #9560c9);
-    color: #fff;
-    transform: translateX(4px);
+.option-item:last-child {
+    border-bottom: none;
 }
 
-/* Launch button */
+.option-item:hover,
+.option-item:active {
+    background: linear-gradient(90deg, #c6f9e9, #d8e8ff);
+    color: #176d86;
+    padding-left: 25px;
+}
+
 .btn-launch {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     width: 100%;
     min-height: 62px;
     border: none;
-    border-radius: 17px 17px 17px 5px;
-
-    background: linear-gradient(
-        110deg,
-        #12cda9,
-        #268fd0,
-        #8061db,
-        #c35bb4
-    );
-
-    background-size: 200% 200%;
-
-    color: #f3fffd;
+    border-radius: 22px;
+    background: linear-gradient(105deg, #20cfa3, #328be0 55%, #9564dc);
+    color: #fff;
     font-size: 14px;
     font-weight: 900;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-
+    letter-spacing: 2px;
     cursor: pointer;
-    transition: .35s;
-
-    box-shadow:
-        0 9px 22px rgba(26, 175, 184, .2),
-        inset 0 1px 1px rgba(255,255,255,.3);
-}
-
-.btn-launch:hover {
-    background-position: 100% 50%;
-    transform: translateY(-3px);
-    box-shadow:
-        0 14px 28px rgba(113, 92, 211, .3);
+    box-shadow: 0 12px 25px rgba(60, 135, 190, .25);
+    transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
 }
 
 .btn-launch:active {
-    transform: scale(.98);
+    transform: scale(.96);
+    filter: brightness(1.08);
+    box-shadow: 0 5px 14px rgba(60, 135, 190, .2);
 }
 
-/* Footer */
+.btn-launch::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -70%;
+    width: 45%;
+    height: 200%;
+    background: rgba(255,255,255,.25);
+    transform: rotate(25deg);
+    transition: left .6s ease;
+    z-index: -1;
+}
+
+.btn-launch:hover::after {
+    left: 130%;
+}
+
+.btn-launch:focus-visible,
+.select-trigger:focus-visible,
+.option-item:focus-visible {
+    outline: 3px solid #478ee0;
+    outline-offset: 3px;
+}
+
 .footer {
     margin-top: 25px;
-    text-align: center;
-    color: #91b8d7;
-    font-size: 9px;
+    color: #7296a7;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
-.show {
-    display: block !important;
+@media (max-width: 420px) {
+    .panel { padding: 32px 20px 27px; }
+    .main { max-width: 390px; }
 }
 
-/* Mobile */
-@media (max-width: 420px) {
-    .card {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .header {
-        margin-left: -20px;
-        margin-right: -20px;
-    }
-
-    .brand {
-        font-size: 29px;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -373,47 +293,38 @@ body::after {
 
 <body>
 
-<div class="neon-wrapper">
-    <div class="card">
+<div class="ambient one"></div>
+<div class="ambient two"></div>
 
-        <div class="header">
-            <div class="brand">GX TECHNOLOGY</div>
-            <div class="subtitle">SMART • FAST • POWERFUL</div>
-        </div>
+<main class="main">
+    <section class="panel">
 
-        <div class="indicator">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <div class="brand">GX TECHNOLOGY</div>
+        <div class="subtitle">EXPLORE • SELECT • LAUNCH</div>
+        <div class="decor"></div>
 
-        <div class="section-heading">
-            SELECT YOUR SERVICE
-        </div>
-
-        <div class="custom-select">
-
-            <div class="select-trigger" onclick="toggleDropdown()">
+        <div class="custom-select" id="customSelect">
+            <button class="select-trigger" type="button"
+                    onclick="toggleDropdown()"
+                    aria-expanded="false"
+                    aria-controls="optionsList">
                 <span id="selectedText">টাইটেল সিলেক্ট করুন</span>
                 <span class="arrow">⌄</span>
-            </div>
+            </button>
 
             <div class="options-list" id="optionsList">
                 <div class="option-item">লোড হচ্ছে...</div>
             </div>
-
         </div>
 
-        <button class="btn-launch" onclick="launchNow()">
+        <button class="btn-launch" type="button" onclick="launchNow()">
             LAUNCH NOW
         </button>
 
-        <div class="footer">
-            INNOVATION FOR A BETTER TOMORROW
-        </div>
+        <div class="footer">GX TECHNOLOGY © 2026</div>
 
-    </div>
-</div>
+    </section>
+</main>
 
 <script>
 const jsonUrl = 'https://raw.githubusercontent.com/guui68/Photo-to-text/main/links.json';
@@ -422,6 +333,8 @@ let currentUrl = "";
 async function fetchLinks() {
     try {
         const res = await fetch(`${jsonUrl}?nocache=${Date.now()}`);
+        if (!res.ok) throw new Error("Network error");
+
         const data = await res.json();
         const list = document.getElementById('optionsList');
         list.innerHTML = "";
@@ -430,32 +343,65 @@ async function fetchLinks() {
             let div = document.createElement('div');
             div.className = "option-item";
             div.textContent = item.title;
-            div.onclick = function() {
+            div.setAttribute("role", "option");
+            div.tabIndex = 0;
+
+            const choose = function() {
                 document.getElementById('selectedText').innerText = item.title;
                 currentUrl = item.url;
-                toggleDropdown();
+                closeDropdown();
             };
+
+            div.onclick = choose;
+            div.onkeydown = function(e) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    choose();
+                }
+            };
+
             list.appendChild(div);
         });
+
     } catch(e) {
-        console.log("Load Error");
+        document.getElementById('optionsList').innerHTML =
+            '<div class="option-item">লোড করা যায়নি। আবার চেষ্টা করুন।</div>';
     }
 }
 
 function toggleDropdown() {
     const list = document.getElementById('optionsList');
-    if(!list.classList.contains('show')) fetchLinks();
-    list.classList.toggle('show');
+    const select = document.getElementById('customSelect');
+    const trigger = document.querySelector('.select-trigger');
+
+    if (list.classList.contains('show')) {
+        closeDropdown();
+        return;
+    }
+
+    select.classList.add('open');
+    list.classList.add('show');
+    trigger.setAttribute('aria-expanded', 'true');
+    fetchLinks();
+}
+
+function closeDropdown() {
+    document.getElementById('optionsList').classList.remove('show');
+    document.getElementById('customSelect').classList.remove('open');
+    document.querySelector('.select-trigger').setAttribute('aria-expanded', 'false');
 }
 
 function launchNow() {
-    if(currentUrl) window.location.href = currentUrl;
-    else alert("দয়া করে একটি টাইটেল সিলেক্ট করুন!");
+    if (currentUrl) {
+        window.location.href = currentUrl;
+    } else {
+        alert("দয়া করে একটি টাইটেল সিলেক্ট করুন!");
+    }
 }
 
 window.onclick = function(event) {
     if (!event.target.closest('.custom-select')) {
-        document.getElementById('optionsList').classList.remove('show');
+        closeDropdown();
     }
 };
 
