@@ -1,0 +1,1 @@
+# GX-Sammim-technology
