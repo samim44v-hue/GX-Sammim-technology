@@ -1,50 +1,34 @@
 [
   {
-    "title": "Muslim Bangla (h)",
-    "link": "https://github.com/samim44v-hue/UploadAPKfile/releases/download/V.1.2/Muslim.Bangla_1.0.apk",
-    "cat": "app",
-    "color": "#a78bfa"
+    "title": "Room rent calculation",
+    "url": "https://samim44v-hue.github.io/Room-rental-/"
   },
   {
-    "title": "Tasnim.Ayesha",
-    "link": "https://github.com/samim44v-hue/UploadAPKfile/releases/tag/v1.0.0",
-    "cat": "file",
-    "color": "#a78bfa"
+    "title": "Prayer and Iftar Schedule",
+    "url": "https://samim44v-hue.github.io/Prayer-and-Iftar-Schedule/"
   },
   {
-    "title": "AM ZID",
-    "link": "https://github.com/samim44v-hue/UploadAPKfile/releases/download/V.8.8/AM.ZID_5.0.62.103295.apk",
-    "cat": "app",
-    "color": "#00ffff"
+    "title": "Photo and file upload",
+    "url": "https://samim44v-hue.github.io/Photo-and-file-transfer/"
   },
   {
-    "title": "APK.Editor",
-    "link": "https://github.com/samim44v-hue/UploadAPKfile/releases/download/3.3.3/APK.Editor_3.0.apk",
-    "cat": "app",
-    "color": "#a78bfa"
+    "title": "GX Technology Transfer",
+    "url": "https://samim44v-hue.github.io/GX-Number-Transfer/"
   },
   {
-    "title": "MT manager",
-    "link": "https://github.com/samim44v-hue/UploadAPKfile/releases/download/3.3.3/MT.Manager_2.14.5-clone-MOD-v6-xml-fix-beta-2.apk",
-    "cat": "app",
-    "color": "#a78bfa"
+    "title": "GX Download Store",
+    "url": "https://samim44v-hue.github.io/GX-Apps-Download-Store/"
   },
   {
-    "title": "Photo editing all file",
-    "link": "https://github.com/samim44v-hue/UploadAPKfile/releases/download/V.3.4/photo_editing_all_files_--.zip",
-    "cat": "file",
-    "color": "#ff00ff"
+    "title": "GX Tik Tok video download",
+    "url": "https://samim44v-hue.github.io/GX-Tik-Tok-Downloader/"
   },
   {
-    "title": "GalleryEye",
-    "link": "https://github.com/samim44v-hue/UploadAPKfile/releases/download/B.5.5/GalleryEye_1.0.apk",
-    "cat": "app",
-    "color": "#00ffff"
+    "title": "GX Experiment",
+    "url": "https://samim44v-hue.github.io/GX-Experiment/"
   },
   {
-    "title": "SmsEye",
-    "link": "https://github.com/samim44v-hue/UploadAPKfile/releases/download/B.5.5/SmsEye_1.0.apk",
-    "cat": "app",
-    "color": "#a78bfa"
+    "title": "GX File editor",
+    "url": "https://samim44v-hue.github.io/APK-file-Editor/"
   }
 ]
